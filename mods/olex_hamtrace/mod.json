@@ -1,0 +1,27 @@
+{
+  "schema": 3,
+  "platforms": {
+    "zv902": "1.0.1600"
+  },
+  "sdk": "^1.0.0",
+  "id": "olex_hamtrace",
+  "name": "HAM trace",
+  "version": "0.1.0",
+  "summary": "Diagnostic only: logs which files with 'ham' in their name dji_glasses looks for, and which card folders it lists.",
+  "license": "AGPL-3.0-or-later",
+  "maturity": "alpha",
+  "default": false,
+  "capabilities": [
+    "watches file lookups of the stock UI and writes matching ones to the tinkerglass log; changes nothing"
+  ],
+  "build": {
+    "preload": {
+      "src": [
+        "hamtrace.c"
+      ],
+      "cflags": [
+        "-U_FORTIFY_SOURCE"
+      ]
+    }
+  }
+}

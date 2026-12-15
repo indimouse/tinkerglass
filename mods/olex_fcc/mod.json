@@ -1,0 +1,26 @@
+{
+  "schema": 3,
+  "platforms": { "zv902": "1.0.1600" },
+  "sdk": "^1.0.0",
+  "id": "olex_fcc",
+  "name": "FCC switch",
+  "version": "0.4.1",
+  "summary": "Turns FCC mode on and off from the goggles' menu, without a file on the card.",
+  "description": "Switch it in More > tinkerglass > Mods > FCC switch > FCC mode. When the drone links, the stock UI looks for the FCC marker file on the card and in the goggles; this mod answers that lookup with the chosen state and leaves the files alone. Applies when the drone reconnects. FCC power exceeds CE limits: use it only where local radio rules allow.",
+  "license": "AGPL-3.0-or-later",
+  "maturity": "alpha",
+  "default": false,
+  "capabilities": [
+    "answers the stock UI's lookup of the FCC marker file; never creates, changes or removes that file",
+    "while FCC is off, turns the \"FCC on\" that the stock UI still remembers into \"off\" in its message to the radio and the drone"
+  ],
+  "build": {
+    "preload": { "src": ["fcc.c"], "cflags": ["-U_FORTIFY_SOURCE"] },
+    "bins": { "fcc_picker": { "src": ["picker.c"], "use": ["ui"] } }
+  },
+  "menu": [
+    { "label": "FCC switch", "subtitle": "On, off or as the marker file says", "run": "fcc_picker", "page_label": "FCC mode", "priority": 200 }
+  ],
+  "home": { "glyph": "signal", "idle": "Not loaded", "hint": "Mods > FCC switch" },
+  "page": { "status": true }
+}
